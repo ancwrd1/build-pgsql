@@ -26,15 +26,15 @@ Examples:
 
 ```bash
 # Build for aarch64 target using cross compiler
-./build-postgresql.sh aarch64-unknown-linux-gnu 18.6
+./build-postgresql.sh aarch64-unknown-linux-gnu 19.0
 
 # Build for host target using the installed compiler
-./build-postgresql.sh host 18.6
+./build-postgresql.sh host 19.0
 
 # Build for specific GLIBC version using "zig cc"
-CFLAGS="-fno-sanitize=all" \
-CC="zig cc --target=x86_64-linux-gnu.2.18" \
-./build-postgresql.sh x86_64-unknown-linux-gnu 18.6
+CFLAGS="-mevex512 -O2 -fno-sanitize=all" \
+CC="zig cc --target=x86_64-linux-gnu.2.17" \
+./build-postgresql.sh x86_64-unknown-linux-gnu 19.0
 ```
 
 ## Packaging
